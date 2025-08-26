@@ -39,7 +39,8 @@ export default function MainTab({
 
   const pastFreeTrialLimit = hasPassedFTL();
 
-  return (    <div className="xs:px-0 flex w-full max-w-full flex-col items-center justify-center px-4 text-center">
+  return (
+    <div className="xs:px-0 flex w-full max-w-full flex-col items-center justify-center px-4 text-center">
       <div className="xs:flex hidden">
         <NoirAgentLogo height={75} />
       </div>

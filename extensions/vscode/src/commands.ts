@@ -66,7 +66,8 @@ function focusGUI() {
   const fullScreenTab = getFullScreenTab();
   if (fullScreenTab) {
     // focus fullscreen
-    fullScreenPanel?.reveal();  } else {
+    fullScreenPanel?.reveal();
+  } else {
     // focus sidebar
     vscode.commands.executeCommand("noiragent.noirAgentGUIView.focus");
     // vscode.commands.executeCommand("workbench.action.focusAuxiliaryBar");
@@ -248,7 +249,8 @@ const getCommandsMap: (
     "noiragent.acceptVerticalDiffBlock": (fileUri?: string, index?: number) => {
       captureCommandTelemetry("acceptVerticalDiffBlock");
       verticalDiffManager.acceptRejectVerticalDiffBlock(true, fileUri, index);
-    },    "noiragent.rejectVerticalDiffBlock": (fileUri?: string, index?: number) => {
+    },
+    "noiragent.rejectVerticalDiffBlock": (fileUri?: string, index?: number) => {
       captureCommandTelemetry("rejectVerticalDiffBlock");
       verticalDiffManager.acceptRejectVerticalDiffBlock(false, fileUri, index);
     },
@@ -273,7 +275,8 @@ const getCommandsMap: (
       prompt: string,
       range: vscode.Range,
     ) => {
-      captureCommandTelemetry("customQuickActionSendToChat");      addCodeToContextFromRange(range, sidebar.webviewProtocol, prompt);
+      captureCommandTelemetry("customQuickActionSendToChat");
+      addCodeToContextFromRange(range, sidebar.webviewProtocol, prompt);
 
       vscode.commands.executeCommand("noiragent.noirAgentGUIView.focus");
     },
@@ -427,7 +430,8 @@ const getCommandsMap: (
       captureCommandTelemetry("viewLogs");
       vscode.commands.executeCommand("workbench.action.toggleDevTools");
     },
-    "noiragent.debugTerminal": async () => {      captureCommandTelemetry("debugTerminal");
+    "noiragent.debugTerminal": async () => {
+      captureCommandTelemetry("debugTerminal");
 
       const terminalContents = await ide.getTerminalContents();
 
@@ -436,7 +440,8 @@ const getCommandsMap: (
       sidebar.webviewProtocol?.request("userInput", {
         input: `I got the following error, can you please help explain how to fix it?\n\n${terminalContents.trim()}`,
       });
-    },    "noiragent.hideInlineTip": () => {
+    },
+    "noiragent.hideInlineTip": () => {
       vscode.workspace
         .getConfiguration(EXTENSION_NAME)
         .update("showInlineTip", false, vscode.ConfigurationTarget.Global);
@@ -616,7 +621,8 @@ const getCommandsMap: (
           );
         }
       }
-    },    "noiragent.openTabAutocompleteConfigMenu": async () => {
+    },
+    "noiragent.openTabAutocompleteConfigMenu": async () => {
       captureCommandTelemetry("openTabAutocompleteConfigMenu");
 
       const config = vscode.workspace.getConfiguration(EXTENSION_NAME);

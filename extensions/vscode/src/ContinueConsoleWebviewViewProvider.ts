@@ -24,7 +24,7 @@ export class NoirAgentConsoleWebviewViewProvider
   ): void | Thenable<void> {
     this._webviewView = webviewView;
     this._webview = webviewView.webview;
-    
+
     // Set webview options
     const extensionUri = getExtensionUri();
     webviewView.webview.options = {
@@ -35,7 +35,7 @@ export class NoirAgentConsoleWebviewViewProvider
       ],
       enableCommandUris: true,
     };
-    
+
     this._webviewView.onDidDispose(() => {
       this._webviewView = undefined;
       this._webview = undefined;
@@ -229,5 +229,7 @@ export class NoirAgentConsoleWebviewViewProvider
 }
 
 // Alias export for backward compatibility
-export const ContinueConsoleWebviewViewProvider = NoirAgentConsoleWebviewViewProvider;
-export type ContinueConsoleWebviewViewProvider = NoirAgentConsoleWebviewViewProvider;
+export const ContinueConsoleWebviewViewProvider =
+  NoirAgentConsoleWebviewViewProvider;
+export type ContinueConsoleWebviewViewProvider =
+  NoirAgentConsoleWebviewViewProvider;

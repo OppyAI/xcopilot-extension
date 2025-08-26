@@ -14,18 +14,18 @@ import { getExtensionUri, openEditorAndRevealRange } from "./util/vscode";
 import { VsCodeWebviewProtocol } from "./webviewProtocol";
 
 import type {
-    ContinueRcJson,
-    FileStatsMap,
-    FileType,
-    IDE,
-    IdeInfo,
-    IdeSettings,
-    IndexTag,
-    Location,
-    Problem,
-    RangeInFile,
-    TerminalOptions,
-    Thread,
+  ContinueRcJson,
+  FileStatsMap,
+  FileType,
+  IDE,
+  IdeInfo,
+  IdeSettings,
+  IndexTag,
+  Location,
+  Problem,
+  RangeInFile,
+  TerminalOptions,
+  Thread,
 } from "core";
 
 class VsCodeIde implements IDE {
@@ -153,9 +153,8 @@ class VsCodeIde implements IDE {
       name: vscode.env.appName,
       version: vscode.version,
       remoteName: vscode.env.remoteName || "local",
-      extensionVersion:
-        vscode.extensions.getExtension("NoirAgent.noiragent")?.packageJSON
-          .version,
+      extensionVersion: vscode.extensions.getExtension("NoirAgent.noiragent")
+        ?.packageJSON.version,
     });
   }
 

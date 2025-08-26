@@ -16,7 +16,8 @@ export class NoirAgentGUIWebviewViewProvider
 
   public get isReady(): boolean {
     return !!this.webview;
-  }  resolveWebviewView(
+  }
+  resolveWebviewView(
     webviewView: vscode.WebviewView,
     _context: vscode.WebviewViewResolveContext,
     _token: vscode.CancellationToken,
@@ -25,11 +26,11 @@ export class NoirAgentGUIWebviewViewProvider
       console.log("NoirAgent: Resolving webview view");
       this._webviewView = webviewView;
       this._webview = webviewView.webview;
-      
+
       // Set webview options
       const extensionUri = getExtensionUri();
       console.log("NoirAgent: Extension URI:", extensionUri.toString());
-      
+
       webviewView.webview.options = {
         enableScripts: true,
         localResourceRoots: [
@@ -38,22 +39,24 @@ export class NoirAgentGUIWebviewViewProvider
         ],
         enableCommandUris: true,
       };
-      
+
       // Add error handling for webview
       webviewView.webview.onDidReceiveMessage((message) => {
         console.log("NoirAgent: Received message from webview:", message);
       });
-      
+
       console.log("NoirAgent: Setting webview HTML");
       const htmlContent = this.getSidebarContent(
         this.extensionContext,
         webviewView,
       );
-      console.log("NoirAgent: Generated HTML content length:", htmlContent.length);
-      
+      console.log(
+        "NoirAgent: Generated HTML content length:",
+        htmlContent.length,
+      );
+
       webviewView.webview.html = htmlContent;
       console.log("NoirAgent: Webview HTML set successfully");
-      
     } catch (error) {
       console.error("NoirAgent: Error in resolveWebviewView:", error);
       vscode.window.showErrorMessage(`NoirAgent webview error: ${error}`);
@@ -92,8 +95,11 @@ export class NoirAgentGUIWebviewViewProvider
   ) {
     console.log("NoirAgent: GUI WebviewViewProvider constructor called");
     console.log("NoirAgent: Window ID:", this.windowId);
-    console.log("NoirAgent: Extension context:", this.extensionContext.extensionPath);
-    
+    console.log(
+      "NoirAgent: Extension context:",
+      this.extensionContext.extensionPath,
+    );
+
     this.webviewProtocol = new VsCodeWebviewProtocol(
       (async () => {
         const configHandler = await this.configHandlerPromise;
